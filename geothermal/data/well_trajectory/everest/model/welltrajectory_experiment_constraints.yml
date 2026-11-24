@@ -1,0 +1,131 @@
+definitions:
+  case_name: WELLTRAJECTORY_EXP_CONSTRAINTS_8
+  realization_folder: r{{configpath}}/../../../RESERVOIR/RESERVOIR_r{{realization}}
+  eclbase: simulator/model/RESERVOIR
+
+environment:
+  simulation_folder: r{{configpath}}/../output/r{{case_name}}/simulation_output
+  output_folder: r{{configpath}}/../output/r{{case_name}}
+  random_seed: 202220928
+
+controls:
+  - name: p1_x
+    perturbation_magnitude: 50
+    min: 3000
+    max: 6000
+    variables:
+      - {name: INJ2, initial_guess: 4660.0}
+      - {name: PRD2, initial_guess: 3910.0}
+  - name: p1_y
+    perturbation_magnitude: 50
+    min: 4000
+    max: 6000
+    variables:
+      - {name: INJ2, initial_guess: 5157.0}
+      - {name: PRD2, initial_guess: 5157.0}
+  - name: p1_z
+    perturbation_magnitude: 5
+    min: 2500
+    max: 2700
+    variables:
+      - {name: INJ2, initial_guess: 2600.0}
+      - {name: PRD2, initial_guess: 2600.0}
+  - name: p2_a
+    perturbation_magnitude: 0.02
+    min: 0.0
+    max: 1.0
+    variables:
+      - {name: INJ2, initial_guess: 0.5}
+      - {name: PRD2, initial_guess: 0.5}
+  - name: p2_b
+    perturbation_magnitude: 0.02
+    min: -0.3
+    max: 0.3
+    variables:
+      - {name: INJ2, initial_guess: 0.0}
+      - {name: PRD2, initial_guess: 0.0}
+  - name: p2_c
+    perturbation_magnitude: 0.02
+    min: 0.0
+    max: 1.0
+    variables:
+      - {name: INJ2, initial_guess: 0.5}
+      - {name: PRD2, initial_guess: 0.5}
+  - name: p3_x
+    perturbation_magnitude: 125
+    min: 3000
+    max: 6000
+    variables:
+      - {name: INJ2, initial_guess: 4810.0}
+      - {name: PRD2, initial_guess: 3760.0}
+  - name: p3_y
+    perturbation_magnitude: 125
+    min: 4000
+    max: 6000
+    variables:
+      - {name: INJ2, initial_guess: 5167.0}
+      - {name: PRD2, initial_guess: 5167.0}
+  - name: p3_z
+    perturbation_magnitude: 5
+    min: 2700
+    max: 3000
+    variables:
+      - {name: INJ2, initial_guess: 2879.10}
+      - {name: PRD2, initial_guess: 2845.18}
+
+objective_functions:
+  - name: npv
+
+output_constraints:
+  # constraints for well PRD2  
+  - upper_bound: 70
+    name: max_inclination_PRD2
+  # constraints for well INJ2  
+  - upper_bound: 70
+    name: max_inclination_INJ2
+
+optimization:
+  auto_scale: true
+  min_realizations_success: 10
+  max_batch_num: 10
+  perturbation_num: 1
+  speculative: true
+  options:
+    - "max_step = 0.1"
+
+model:
+  realizations: 1-10
+
+simulator:
+  queue_system:
+    name: local
+    max_running: 5
+
+install_jobs:
+  - name: convert_summary_to_csv
+    executable: r{{configpath}}/../scripts/unsmry_to_csv.py
+  - name: pythermonomics
+    executable: r{{configpath}}/../scripts/pythermonomics_cli.py
+  - name: compute_well_shape_constraints
+    executable: r{{configpath}}/../scripts/compute_well_shape_constraints.py  
+
+install_data:
+  - link: True
+    source: r{{realization_folder}}/include
+    target: simulator/include
+  - link: False
+    source: r{{configpath}}/../../simulator/model
+    target: simulator/model
+  - link: True
+    source: r{{configpath}}/../input
+    target: input
+  - link: False
+    source: r{{configpath}}/../input/pythermonomics_config.yml
+    target: pythermonomics_config.yml
+
+forward_model:
+  - well_trajectory -c input/well_trajectory_config.yml -E r{{realization_folder}}/model/RESERVOIR
+  - flow r{{eclbase}} --enable-tuning=true
+  - compute_well_shape_constraints -c input/well_trajectory_config.yml
+  - convert_summary_to_csv -s r{{eclbase}}.UNSMRY -o sim_data.csv
+  - pythermonomics -c pythermonomics_config.yml -i sim_data.csv -d wellpaths/

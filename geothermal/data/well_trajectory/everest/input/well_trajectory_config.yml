@@ -1,0 +1,36 @@
+interpolation:
+  type: resinsight
+  measured_depth_step: 5.0
+
+connections:
+  type: resinsight
+  formations_file: ./input/formations.lyr
+  perforations:
+    - well: INJ2
+      formations: [0]
+    - well: PRD2
+      formations: [0]
+
+wells:
+  - name: INJ2
+    group: GROUP1
+    phase: WATER
+    skin: 0.0
+    radius: 0.15
+    dogleg: 3.0
+    platform: platform1
+  - name: PRD2
+    group: GROUP1
+    phase: WATER
+    skin: 0.0
+    radius: 0.15
+    dogleg: 3.0
+    platform: platform1
+
+platforms:
+  - name: platform1
+    x: 4285.3
+    y: 5157.1
+    k: 500.0
+
+resinsight_binary: "/home/<USER_NAME_PLEASE_CHANGE>/resinsight/resinsight-2026.02/bin/ResInsight"

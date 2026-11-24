@@ -1,0 +1,20 @@
+/* Justify running tutorial text in article content areas. */
+article[role="main"] p {
+  text-align: justify;
+}
+
+/* Keep list-item paragraph text consistent when it wraps. */
+article[role="main"] li p {
+  text-align: justify;
+}
+
+/* Do not justify preformatted content. */
+article[role="main"] pre,
+article[role="main"] code {
+  text-align: left;
+}
+
+/* Use italic figure captions for a consistent style. */
+article[role="main"] figcaption {
+  font-style: italic;
+}

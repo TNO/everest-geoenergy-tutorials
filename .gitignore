@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.uv/
+
+# Sphinx build output
+docs/build/
+
+# OPM / Eclipse simulation outputs (RESERVOIR.EGRID and .INIT are tutorial inputs and stay tracked)
+*.UNRST
+*.UNSMRY
+*.SMSPEC
+*.PRT
+*.DBG
+*.RFT
+*.ACTNUM
+flow_run.log
+*.bak
+*.bak2
+
+# Slurm logs
+*.err
+*.out
+
+# Everest run output
+**/everest/output/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store

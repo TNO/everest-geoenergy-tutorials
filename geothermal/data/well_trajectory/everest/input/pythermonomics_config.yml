@@ -1,0 +1,40 @@
+# PyThermoNomics configuration for the RESERVOIR geothermal doublet
+# Adapt values to match your site-specific reservoir and economic parameters.
+# See: https://tno.github.io/pythermonomics/input_description/InputConfigYaml/
+
+energy_loss_parameters:
+    well_roughness: 0.1       # milli inch
+    well_tubing: 7            # production tubing, inch
+    disable_friction: false   # set to true to disable wellbore friction/pressure losses
+
+reservoir_simulation_parameters:
+    injection_temperature: 30  # °C
+    salinity: 140000           # ppm, used to determine brine heat capacity
+
+techno_economic_parameters:
+    loadhours: 8760            # hours/year the system is operational
+    wellcost_scaling: 1        # scaling factor for well cost
+    well_curvfac: 1.05         # correction factor for MD from piecewise linear trajectory
+    wellcost_base: 250e3       # base cost per well, EUR
+    wellcost_linear: 1000      # variable cost, EUR/m MD
+    wellcost_cube: 0.25        # EUR/m² MD
+    pump_efficiency: 0.65
+    pump_cost: 0.5e6           # EUR per pump
+    pump_life: 5               # years
+    CAPEX_base: 3e6            # base cost for heat conversion system, EUR
+    CAPEX_variable: 400        # EUR/kWth installed
+    CAPEX_contingency: 0.2
+    OPEX_base: 20              # kEUR/year
+    OPEX_variable: 70          # EUR/kWth installed
+    equity_share: 0.2
+    loan_nyear: 15
+    loan_rate: 0.05
+    discount_rate: 0.15
+    inflation_rate: 0.02
+    tax_rate: 0.25
+    tax_depreciation_nyear: 15
+    heat_price: 5              # EURct/kWh
+    heat_price_feedin: 6       # EURct/kWh during subsidy period
+    electricity_price: 8       # EURct/kWh
+    subsidy_years: 15
+    lifecycle_years: 30

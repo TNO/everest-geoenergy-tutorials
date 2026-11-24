@@ -1,0 +1,137 @@
+-- GEOTHERMAL EVEREST TUTORIAL MODEL
+
+RUNSPEC
+
+TITLE                                  
+  'RESERVOIR'
+
+EQLDIMS  -- added
+  1 1* 4 /
+
+WELLDIMS                               
+  12 300 4 12 /
+
+FAULTDIM
+  30000 /  
+  
+START                                  
+  1 DEC 2019 /
+
+WATER                                  
+
+THERMAL
+
+--PETOPTS                                
+--INITNNC /
+
+--MONITOR                                
+
+MULTOUT                                
+
+METRIC                                 
+
+INCLUDE                                
+  '../include/RESERVOIR_DIMENS.INC' /
+
+TABDIMS                                
+  12* 1 /
+
+UNIFOUT
+  
+GRID
+
+INIT
+
+INCLUDE                                
+  '../include/RESERVOIR_GRID.GRDECL' /
+-- Override ACTNUM: deactivate cells outside middle fault block (I=29..90, J>=45)
+INCLUDE
+  '../include/RESERVOIR_ACTNUM.INC' /
+
+
+INCLUDE                                
+  '../include/RESERVOIR_FAULTS.INC' /  
+  
+--NOECHO                                 
+
+INCLUDE                                
+  '../include/RESERVOIR_PERMX.GRDECL' /
+
+INCLUDE                                
+  '../include/RESERVOIR_PERMY.GRDECL' /
+
+INCLUDE                                
+  '../include/RESERVOIR_PERMZ.GRDECL' /
+
+INCLUDE                                
+  '../include/RESERVOIR_PORO.GRDECL' /
+
+--INCLUDE                                
+--  '../include/RESERVOIR_NTG.GRDECL' /
+
+INCLUDE                                
+  '../include/RESERVOIR_THCONR.INC' /
+
+EDIT
+
+INCLUDE                                
+  '../include/RESERVOIR_MULTFLT.INC' / 
+  
+PROPS
+
+INCLUDE
+  '../include/RESERVOIR_PROPS.INC' /
+
+SPECHEAT
+  10 3.9 3.9 3.9
+  50 3.9 3.9 3.9
+  100 3.9 3.9 3.9
+/
+
+SPECROCK
+  10 2200
+  50 2300
+  100 2400
+/
+
+--VISCREF
+--  260 /
+
+--WATVISCT
+--  10 1.62
+--  35 1.04
+--  90 0.51
+--  100 0.46
+--/
+
+REGIONS                                
+
+INCLUDE                                
+  '../include/RESERVOIR_REGIONS.INC' /                          
+
+SOLUTION
+
+EQUIL                                 
+  2760  260  1*  0  1*  0  0  0  0 /
+
+RPTRST                                 
+  BASIC=2 FLOWS /
+
+--RPTSOL                                
+--  RESTART=2 FIP /
+
+RTEMPVD
+  1800 64.00
+  2000 71.00
+  2400 85.00
+  2800 99.00 /
+
+SUMMARY
+
+INCLUDE                               
+  '../include/RESERVOIR_SUMMARY.INC' /
+
+SCHEDULE
+
+INCLUDE                                
+  './RESERVOIR_SCHEDULE.INC' /

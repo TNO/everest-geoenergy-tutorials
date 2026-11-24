@@ -1,0 +1,4 @@
+MULTFLT
+  FAULTI_2  0.08575 /
+  FAULTI_3  0.05711 /
+/

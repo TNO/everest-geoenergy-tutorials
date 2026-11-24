@@ -1,0 +1,31 @@
+[project]
+name = "everest-geoenergy-tutorials"
+version = "0.1.0"
+description = "Tutorials for ensemble-based optimization with EVEREST in geo-energy applications"
+readme = "README.md"
+license = { text = "GPL-3.0" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Stephan de Hoop", email = "stephan.dehoop@tno.nl" },
+    { name = "Eduardo Barros", email = "eduardo.barros@tno.nl" },
+    { name = "Slawomir Szklarz", email = "slawomir.szklarz@tno.nl" },
+]
+dependencies = []
+
+[dependency-groups]
+docs = [
+    "furo>=2024.8.6",
+    "sphinx>=9.0.4",
+    "sphinx-mdinclude>=0.6.2",
+    "sphinx-subfigure>=0.2.4",
+]
+# Only needed to regenerate figures with geothermal/data/scripts/plot_*.py.
+geothermal = [
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "resdata",
+]
+
+[tool.uv]
+default-groups = ["docs"]
