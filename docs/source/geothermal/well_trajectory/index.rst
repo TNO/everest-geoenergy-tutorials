@@ -50,10 +50,10 @@ Appendix
 Acknowledgements
 ----------------
 
-This geothermal well trajectory optimization tutorial was prepared as part of the GEO4ALL project.
+This geothermal well trajectory optimization tutorial was prepared as part of the GEO4ALL project. `innovatie.geothermie.nl/en <https://innovatie.geothermie.nl/en/>`_.
 
 The project was carried out with a PPP program allowance subsidy from the Ministry of Economic Affairs and Climate for TKI Nieuw Gas, Topsector Energy. `www.topsectorenergie.nl <https://www.topsectorenergie.nl>`_.
 
-.. image:: ../../../geothermal/logo_Geo4all.jpg
+.. image:: ../../../../geothermal/well_trajectory/logo_Geo4all.jpg
    :alt: GEO4ALL innovatieprogramma logo
    :width: 250px

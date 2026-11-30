@@ -12,7 +12,7 @@ This tutorial introduces the EVEREST well trajectory module and demonstrates how
 4. :ref:`EVEREST input for well path optimization <EVEREST_input>`
 5. :ref:`Optimization experiment results <optimization_results>`
 
-The tutorial files are located in ``geothermal/data/well_trajectory/``. A concise model background is available in :ref:`reservoir_model`.
+The tutorial files are located in ``geothermal/well_trajectory/data/well_trajectory/``. A concise model background is available in :ref:`reservoir_model`.
 
 To run this tutorial, `EVEREST <https://everest.tools/>`_, `ResInsight <https://resinsight.org/>`_, and `OPM Flow <https://opm-project.org/>`_ must be installed and available in your environment, and `PyThermoNomics <https://tno.github.io/pythermonomics/>`_ is required for objective-function evaluation.
 
@@ -79,7 +79,7 @@ In this tutorial, the most relevant PyThermoNomics settings are the cost and eco
 
 For the complete option set, see the configuration file directly:
 
-* :download:`pythermonomics_config.yml <../../../../geothermal/data/well_trajectory/everest/input/pythermonomics_config.yml>`
+* :download:`pythermonomics_config.yml <../../../../../geothermal/well_trajectory/data/well_trajectory/everest/input/pythermonomics_config.yml>`
 
 .. _EVEREST_workflow_description:
 
@@ -203,7 +203,7 @@ A summary of the modified RESERVOIR_SCHEDULE.INC file is provided below, which i
 
       $ gedit RESERVOIR_SCHEDULE.INC
 
-.. literalinclude:: ../../../../geothermal/data/well_trajectory/simulator/model/RESERVOIR_SCHEDULE.INC
+.. literalinclude:: ../../../../../geothermal/well_trajectory/data/well_trajectory/simulator/model/RESERVOIR_SCHEDULE.INC
     :lines: 1-35
 
 .. _EVEREST_input:
@@ -232,7 +232,7 @@ After preparing the EVEREST input files, this section presents the two main well
 
       $ gedit welltrajectory_experiment.yml
 
-.. literalinclude:: ../../../../geothermal/data/well_trajectory/everest/model/welltrajectory_experiment.yml
+.. literalinclude:: ../../../../../geothermal/well_trajectory/data/well_trajectory/everest/model/welltrajectory_experiment.yml
     :language: yaml
     :lines: 11-74
 
@@ -243,19 +243,19 @@ Besides defining the control variables section, the :file:`welltrajectory_experi
 * **convert_summary_to_csv**: A small helper script that converts the ``.UNSMRY`` output into a CSV file consumed by PyThermoNomics.
 * **pythermonomics**: Calculates the objective function - in this example, the Net Present Value of the geothermal doublet.
 
-.. literalinclude:: ../../../../geothermal/data/well_trajectory/everest/model/welltrajectory_experiment.yml
+.. literalinclude:: ../../../../../geothermal/well_trajectory/data/well_trajectory/everest/model/welltrajectory_experiment.yml
     :language: yaml
     :lines: 115-119
 
 When running EVEREST with constraints you have an extra forward model job: **compute_well_shape_constraints**. This job evaluates the well-shape constraints for the current guide-point configuration. The forward model section for that setup will look like:
 
-.. literalinclude:: ../../../../geothermal/data/well_trajectory/everest/model/welltrajectory_experiment_constraints.yml
+.. literalinclude:: ../../../../../geothermal/well_trajectory/data/well_trajectory/everest/model/welltrajectory_experiment_constraints.yml
     :language: yaml
     :lines: 126-131
 
 **NOTE**: When running with constraints, you also need to tell EVEREST that there are constraints (i.e., in this case `output_constraints`). That section of the config looks like (for more info see :ref:`drilling_constraints`):
 
-.. literalinclude:: ../../../../geothermal/data/well_trajectory/everest/model/welltrajectory_experiment_constraints.yml
+.. literalinclude:: ../../../../../geothermal/well_trajectory/data/well_trajectory/everest/model/welltrajectory_experiment_constraints.yml
     :language: yaml
     :lines: 79-85
 
@@ -277,7 +277,7 @@ For full configuration options (interpolation, connections, perforation filters,
 
       $ gedit well_trajectory_config.yml
 
-.. literalinclude:: ../../../../geothermal/data/well_trajectory/everest/input/well_trajectory_config.yml
+.. literalinclude:: ../../../../../geothermal/well_trajectory/data/well_trajectory/everest/input/well_trajectory_config.yml
     :language: yaml
     :lines: 14-34
 
@@ -291,12 +291,12 @@ Experiment setup
 
 Before running EVEREST, prepare the tutorial case in this order:
 
-1. Ensure the tutorial data is available locally under ``geothermal/data/well_trajectory/`` and ``geothermal/data/RESERVOIR/``.
+1. Ensure the tutorial data is available locally under ``geothermal/well_trajectory/data/well_trajectory/`` and ``geothermal/well_trajectory/data/RESERVOIR/``.
 2. Verify that EVEREST, OPM Flow, ResInsight and pyThermoNomics are available in your environment.
 3. (optional) Run one baseline simulation per realization so ``.EGRID`` and ``.INIT`` files are available for the forward model (NOTE: already done for this tutorial).
 4. Make sure ``realization_folder`` in :file:`welltrajectory_experiment.yml` points to the correct downloaded reservoir model directory.
 5. Make sure that ``simulator`` section in :file:`welltrajectory_experiment.yml` is set up for your system, whether it is a local machine or a cluster. See the `EVEREST configuration documentation <https://everest.readthedocs.io/en/latest/configuration/index.html>`_ for more details.
-6. Run ``everest lint welltrajectory_experiment.yml`` from ``geothermal/data/well_trajectory/everest/model/`` (to verify there is no configuration or setup issue with your EVEREST config file(s)).
+6. Run ``everest lint welltrajectory_experiment.yml`` from ``geothermal/well_trajectory/data/well_trajectory/everest/model/`` (to verify there is no configuration or setup issue with your EVEREST config file(s)).
 7. Run ``everest run welltrajectory_experiment.yml`` to start optimization.
 
 Where to find results
@@ -304,7 +304,7 @@ Where to find results
 
 After the run finishes, results are written under the ``environment`` paths defined in :file:`welltrajectory_experiment.yml`:
 
-.. literalinclude:: ../../../../geothermal/data/well_trajectory/everest/model/welltrajectory_experiment.yml
+.. literalinclude:: ../../../../../geothermal/well_trajectory/data/well_trajectory/everest/model/welltrajectory_experiment.yml
     :language: yaml
     :lines: 1-9
 
@@ -320,7 +320,7 @@ How to analyze outputs
 
 To analyze a run, inspect objective function value evolution first, then compare simulator responses (rates, temperatures, pressures) for initial versus optimized trajectories. The generated forward-model files (for example ``.SCH`` and ``.dev``) provide the direct link between optimized control variables and simulator behavior; see :doc:`../appendix/well_trajectory_forward_model` for the full file-level overview of the forward-model flow. It can be helpful to visualize the well trajectories in ResInsight, which can be done by loading the ``.dev`` files from the forward-model output folder.
 
-This tutorial uses prepared plotting scripts and result figures in ``docs/source/geothermal/well_trajectory/results/`` to summarize unconstrained and constrained runs.
+This tutorial uses prepared plotting scripts and result figures in ``docs/source/geothermal/well_trajectory/well_trajectory/results/`` to summarize unconstrained and constrained runs.
 
 Unconstrained optimization
 --------------------------
