@@ -59,7 +59,7 @@ Control setup used in the tutorial:
 Ensemble used in this tutorial
 ------------------------------
 
-This tutorial focuses on a selected **10-realization ensemble** located in ``geothermal/data/RESERVOIR/``. Structural uncertainty is not the focus here; the selected realizations are intended to capture variability in flow and thermal behavior while keeping runtime manageable.
+This tutorial focuses on a selected **10-realization ensemble** located in ``geothermal/well_trajectory/data/RESERVOIR/``. Structural uncertainty is not the focus here; the selected realizations are intended to capture variability in flow and thermal behavior while keeping runtime manageable.
 
 Permeability variability across selected realizations is shown in figure :ref:`Permeability realizations <fig-permeability-realizations>`.
 

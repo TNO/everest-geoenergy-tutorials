@@ -136,10 +136,11 @@ def plot_constraints(
 if __name__ == "__main__":
     script_dir = Path(__file__).resolve().parent
     results_base = (
-        script_dir.parents[2]
+        script_dir.parents[3]
         / "docs"
         / "source"
         / "geothermal"
+        / "well_trajectory"
         / "well_trajectory"
         / "results"
     )

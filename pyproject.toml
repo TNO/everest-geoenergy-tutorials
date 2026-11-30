@@ -3,7 +3,7 @@ name = "everest-geoenergy-tutorials"
 version = "0.1.0"
 description = "Tutorials for ensemble-based optimization with EVEREST in geo-energy applications"
 readme = "README.md"
-license = { text = "GPL-3.0" }
+license = { text = "CC-BY-4.0" }
 requires-python = ">=3.11"
 authors = [
     { name = "Stephan de Hoop", email = "stephan.dehoop@tno.nl" },
@@ -19,7 +19,7 @@ docs = [
     "sphinx-mdinclude>=0.6.2",
     "sphinx-subfigure>=0.2.4",
 ]
-# Only needed to regenerate figures with geothermal/data/scripts/plot_*.py.
+# Only needed to regenerate figures with geothermal/well_trajectory/data/scripts/plot_*.py.
 geothermal = [
     "matplotlib",
     "numpy",

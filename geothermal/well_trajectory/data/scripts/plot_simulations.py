@@ -474,15 +474,22 @@ def _run_case(
 if __name__ == "__main__":
     script_dir = Path(__file__).resolve().parent
     results_base = (
-        script_dir.parents[2]
+        script_dir.parents[3]
         / "docs"
         / "source"
         / "geothermal"
         / "well_trajectory"
+        / "well_trajectory"
         / "results"
     )
     initial_images_dir = (
-        script_dir.parents[2] / "docs" / "source" / "geothermal" / "appendix" / "images"
+        script_dir.parents[3]
+        / "docs"
+        / "source"
+        / "geothermal"
+        / "well_trajectory"
+        / "appendix"
+        / "images"
     )
 
     _realizations = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]

@@ -8,10 +8,10 @@ You can download the complete tutorial material, including the RESERVOIR ensembl
 
 `everest-geoenergy-tutorials on GitHub <https://github.com/TNO/everest-geoenergy-tutorials>`_
 
-The ``geothermal/data/`` directory of the repository contains:
+The ``geothermal/well_trajectory/data/`` directory of the repository contains:
 
-* ``geothermal/data/RESERVOIR/``: 10 ensemble realizations of the geothermal RESERVOIR model (grid, petrophysics, schedule input files)
-* ``geothermal/data/well_trajectory/``: Everest configuration and simulator input files for the well trajectory optimization tutorial
+* ``geothermal/well_trajectory/data/RESERVOIR/``: 10 ensemble realizations of the geothermal RESERVOIR model (grid, petrophysics, schedule input files)
+* ``geothermal/well_trajectory/data/well_trajectory/``: Everest configuration and simulator input files for the well trajectory optimization tutorial
 
 Next step
 ---------
