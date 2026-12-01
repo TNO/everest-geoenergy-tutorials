@@ -4,18 +4,22 @@ Tutorials for well-trajectory optimization with [EVEREST](https://everest.readth
 
 ## Documentation
 
-The tutorial is published at <https://tno.github.io/everest-geoenergy-tutorials/geothermal/well_trajectory/>. Its source is in [docs/source/geothermal/well_trajectory](../../docs/source/geothermal/well_trajectory); see the [main README](../../README.md#building-the-documentation-locally) for how to build it locally.
+The tutorial is published at <https://tno.github.io/everest-geoenergy-tutorials/geothermal/well_trajectory_geo4all/>. Its source is in [docs/source/geothermal/well_trajectory_geo4all](../../../docs/source/geothermal/well_trajectory_geo4all); see the [main README](../../../README.md#building-the-documentation-locally) for how to build it locally.
 
 ## Repository structure
 
 ```
 README.md
 logo_Geo4all.jpg
-data/
-  RESERVOIR/                  Geothermal ensemble realizations (input files only)
-    RESERVOIR_1/ … RESERVOIR_10/
-  well_trajectory/            Everest well-trajectory tutorial files
-  scripts/                    Plotting scripts for the figures in the documentation
+everest/
+  model/                      Everest configuration files (unconstrained and constrained optimization)
+  input/                      Input files of the forward models (well trajectory, PyThermoNomics)
+  scripts/                    Forward-model scripts
+simulator/
+  model/                      OPM Flow input deck
+realizations/                 Geothermal ensemble realizations (input files only)
+  RESERVOIR_1/ … RESERVOIR_10/
+plotting/                     Plotting scripts for the figures in the documentation
 ```
 
 ## Authors
@@ -26,7 +30,7 @@ data/
 
 ## License
 
-[CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) — see [LICENSE](../../LICENSE).
+[CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) — see [LICENSE](../../../LICENSE).
 
 ## Acknowledgements
 

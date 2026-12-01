@@ -8,20 +8,21 @@ Documentation: <https://tno.github.io/everest-geoenergy-tutorials/>
 
 | Tutorial | Description | Material | Documentation |
 | --- | --- | --- | --- |
-| Geothermal well trajectory | Well trajectory optimization of a geothermal doublet with EVEREST, OPM Flow and PyThermoNomics on a synthetic RESERVOIR ensemble (GEO4ALL project). | [geothermal/well_trajectory/](geothermal/well_trajectory/) | [Tutorial documentation](https://tno.github.io/everest-geoenergy-tutorials/geothermal/well_trajectory/) |
+| Geothermal well trajectory | Well trajectory optimization of a geothermal doublet with EVEREST, OPM Flow and PyThermoNomics on a synthetic RESERVOIR ensemble (GEO4ALL project). | [data/geothermal/well_trajectory_geo4all/](data/geothermal/well_trajectory_geo4all/) | [Tutorial documentation](https://tno.github.io/everest-geoenergy-tutorials/geothermal/well_trajectory_geo4all/) |
 
 More tutorials will be added in the future. Authors and acknowledgements are listed in the README of each tutorial.
 
 ## Repository structure
 
 ```
-docs/source/            Sphinx documentation of all tutorials (mirrors the tutorial folders)
-geothermal/             Geothermal tutorials, one subfolder per tutorial
-  well_trajectory/      Well trajectory optimization: data, scripts and README
-pyproject.toml          Python packages needed to build the documentation
+data/geothermal/                Material of the geothermal tutorials, one self-contained folder per tutorial
+  well_trajectory_geo4all/      Well trajectory optimization (GEO4ALL): everest, simulator, realizations, plotting and README
+docs/source/geothermal/         Sphinx documentation of the geothermal tutorials (mirrors data/geothermal/)
+  well_trajectory_geo4all/
+pyproject.toml                  Python packages needed to build the documentation
 ```
 
-Tutorials are grouped by domain and each lives in its own folder with its input data and README, for example `geothermal/well_trajectory/`. The corresponding documentation pages mirror that path in `docs/source/`, for example `docs/source/geothermal/well_trajectory/`.
+Tutorials are grouped by domain and the material of each tutorial lives in its own self-contained folder with its input data, scripts and README, for example `data/geothermal/well_trajectory_geo4all/`. The corresponding documentation pages mirror the domain and tutorial folder names in `docs/source/`, for example `docs/source/geothermal/well_trajectory_geo4all/`.
 
 ## Building the documentation locally
 
