@@ -54,6 +54,6 @@ This geothermal well trajectory optimization tutorial was prepared as part of th
 
 The project was carried out with a PPP program allowance subsidy from the Ministry of Economic Affairs and Climate for TKI Nieuw Gas, Topsector Energy. `www.topsectorenergie.nl <https://www.topsectorenergie.nl>`_.
 
-.. image:: ../../../../geothermal/well_trajectory/logo_Geo4all.jpg
+.. image:: ../../../../data/geothermal/well_trajectory_geo4all/logo_Geo4all.jpg
    :alt: GEO4ALL innovatieprogramma logo
    :width: 250px

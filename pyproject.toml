@@ -19,7 +19,7 @@ docs = [
     "sphinx-mdinclude>=0.6.2",
     "sphinx-subfigure>=0.2.4",
 ]
-# Only needed to regenerate figures with geothermal/well_trajectory/data/scripts/plot_*.py.
+# Only needed to regenerate figures with data/geothermal/well_trajectory_geo4all/plotting/plot_*.py.
 geothermal = [
     "matplotlib",
     "numpy",

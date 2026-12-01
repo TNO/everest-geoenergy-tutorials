@@ -140,14 +140,14 @@ if __name__ == "__main__":
         / "docs"
         / "source"
         / "geothermal"
-        / "well_trajectory"
+        / "well_trajectory_geo4all"
         / "well_trajectory"
         / "results"
     )
 
     # Update these paths to point to your experiment output directories.
     # Defaults match the case_name in the two EVEREST configs of this tutorial.
-    _EVEREST_OUTPUT = script_dir.parent / "well_trajectory" / "everest" / "output"
+    _EVEREST_OUTPUT = script_dir.parent / "everest" / "output"
     _UNCONSTRAINED_ROOT = _EVEREST_OUTPUT / "WELLTRAJECTORY_EXP"
     _CONSTRAINED_ROOT = _EVEREST_OUTPUT / "WELLTRAJECTORY_EXP_CONSTRAINTS_8"
 

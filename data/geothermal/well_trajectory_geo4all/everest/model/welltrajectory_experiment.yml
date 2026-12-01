@@ -1,6 +1,6 @@
 definitions:
   case_name: WELLTRAJECTORY_EXP
-  realization_folder: r{{configpath}}/../../../RESERVOIR/RESERVOIR_r{{realization}}
+  realization_folder: r{{configpath}}/../../realizations/RESERVOIR_r{{realization}}
   eclbase: simulator/model/RESERVOIR
 
 environment:
